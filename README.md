@@ -1,4 +1,4 @@
-# tscontrol4
+# tsControl4
 
 TypeScript package that mirrors the public API of the Python [`pyControl4`](https://github.com/lawtancool/pyControl4) library.
 It also adds one extra utility not present in upstream `pyControl4`: `discover_director_ip`.
