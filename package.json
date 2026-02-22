@@ -1,0 +1,31 @@
+{
+  "name": "tscontrol4",
+  "version": "2.0.1",
+  "description": "TypeScript port of pyControl4",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "docs": "typedoc",
+    "docs:serve": "python3 -m http.server 8000 -d docs"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^5.3.7",
+    "socket.io-client": "^4.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.0",
+    "typedoc": "^0.28.17",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}
