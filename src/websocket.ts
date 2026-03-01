@@ -1,4 +1,4 @@
-import { io, type Socket } from "socket.io-client";
+import io from "socket.io-client";
 import { check_response_for_error } from "./error_handling.js";
 import type { FetchLike } from "./types.js";
 
@@ -52,7 +52,7 @@ export class C4Websocket {
   disconnect_callback?: LifecycleCallback;
 
   private _item_callbacks: Map<number, ItemCallback[]>;
-  private _sio?: Socket;
+  private _sio?: ReturnType<typeof io>;
   private _subscription_id?: string;
   private _connected = false;
 
@@ -153,23 +153,6 @@ export class C4Websocket {
       await this.on_clientId(client_id, director_bearer_token);
     });
 
-    this._sio.onAny(async (event: string, message: unknown) => {
-      if (event !== this._subscription_id) {
-        return;
-      }
-
-      if (
-        message !== null &&
-        typeof message === "object" &&
-        "status" in (message as Record<string, unknown>)
-      ) {
-        this._sio?.io.engine?.write(STATUS_ACK_MESSAGE);
-        return;
-      }
-
-      await this._callback(message);
-    });
-
     this._sio.io.on("open", () => {
       this._sio?.io.engine?.write(PROBE_MESSAGE);
     });
@@ -227,6 +210,18 @@ export class C4Websocket {
 
     this._connected = true;
     this._subscription_id = data.subscriptionId;
+    this._sio?.on(this._subscription_id, async (message: unknown) => {
+      if (
+        message !== null &&
+        typeof message === "object" &&
+        "status" in (message as Record<string, unknown>)
+      ) {
+        this._sio?.io.engine?.write(STATUS_ACK_MESSAGE);
+        return;
+      }
+
+      await this._callback(message);
+    });
     this._sio?.emit("startSubscription", this._subscription_id);
   }
 

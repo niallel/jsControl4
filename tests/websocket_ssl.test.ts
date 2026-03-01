@@ -21,7 +21,7 @@ const { ioMock, socketMock } = vi.hoisted(() => {
 });
 
 vi.mock("socket.io-client", () => ({
-  io: ioMock,
+  default: ioMock,
 }));
 
 import { C4Websocket } from "../src/websocket.js";
